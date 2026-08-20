@@ -1,0 +1,24 @@
+<%- include("../partials/header") %>
+
+<h1>Leave Balance</h1>
+
+<div class="card">
+  <table>
+    <tr>
+      <th>Leave Type</th>
+      <th>Total</th>
+      <th>Used</th>
+      <th>Remaining</th>
+    </tr>
+    <% balances.forEach(function(balance){ %>
+      <tr>
+        <td><%= balance.leaveType ? balance.leaveType.name : "-" %></td>
+        <td><%= balance.total %></td>
+        <td><%= balance.used %></td>
+        <td><%= balance.remaining %></td>
+      </tr>
+    <% }) %>
+  </table>
+</div>
+
+<%- include("../partials/footer") %>

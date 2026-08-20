@@ -1,0 +1,27 @@
+<%- include("../partials/header") %>
+
+<h1>Attendance Sync</h1>
+
+<p class="note">
+  This reads a fake attendance file (seed/attendance.json) to show how a
+  real attendance system could sync with the leave system.
+</p>
+
+<div class="card">
+  <% if (attendance.length === 0) { %>
+    <p>No attendance data found.</p>
+  <% } else { %>
+    <table>
+      <tr><th>Employee</th><th>Date</th><th>Status</th></tr>
+      <% attendance.forEach(function(row){ %>
+        <tr>
+          <td><%= row.employee %></td>
+          <td><%= row.date %></td>
+          <td><%= row.status %></td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } %>
+</div>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,24 @@
+<%- include("../partials/header") %>
+
+<h1>Upcoming Absences</h1>
+
+<div class="card">
+  <% if (leaves.length === 0) { %>
+    <p>No upcoming absences.</p>
+  <% } else { %>
+    <table>
+      <tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th></tr>
+      <% leaves.forEach(function(leave){ %>
+        <tr>
+          <td><%= leave.employee ? leave.employee.name : "-" %></td>
+          <td><%= leave.leaveType ? leave.leaveType.name : "-" %></td>
+          <td><%= leave.fromDate.toDateString() %></td>
+          <td><%= leave.toDate.toDateString() %></td>
+          <td><%= leave.days %></td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } %>
+</div>
+
+<%- include("../partials/footer") %>

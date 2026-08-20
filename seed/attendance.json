@@ -1,0 +1,9 @@
+[
+  { "employee": "Employee One", "date": "2025-01-06", "status": "Present" },
+  { "employee": "Employee One", "date": "2025-01-07", "status": "Present" },
+  { "employee": "Employee Two", "date": "2025-01-06", "status": "Absent" },
+  { "employee": "Employee Two", "date": "2025-01-07", "status": "Present" },
+  { "employee": "Employee Three", "date": "2025-01-06", "status": "Present" },
+  { "employee": "Employee Four", "date": "2025-01-06", "status": "Leave" },
+  { "employee": "Employee Five", "date": "2025-01-06", "status": "Present" }
+]

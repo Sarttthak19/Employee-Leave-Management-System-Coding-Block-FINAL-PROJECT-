@@ -1,0 +1,82 @@
+<%- include("../partials/header") %>
+
+<!-- This one form is used for BOTH adding and editing.
+     If editUser is null, we are adding. Otherwise we are editing. -->
+
+<% if (editUser) { %>
+  <h1>Edit Employee</h1>
+  <% var actionUrl = "/admin/employees/edit/" + editUser._id; %>
+<% } else { %>
+  <h1>Add Employee</h1>
+  <% var actionUrl = "/admin/employees/add"; %>
+<% } %>
+
+<div class="card">
+  <form action="<%= actionUrl %>" method="POST" onsubmit="return checkForm(this)">
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" name="name" required value="<%= editUser ? editUser.name : '' %>" />
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email" required value="<%= editUser ? editUser.email : '' %>" />
+    </div>
+
+    <div class="form-group">
+      <label>Password <% if (editUser) { %>(leave blank to keep the same)<% } %></label>
+      <input type="password" name="password" <%= editUser ? "" : "required" %> />
+    </div>
+
+    <div class="form-group">
+      <label>Role</label>
+      <select name="role">
+        <option value="employee" <%= editUser && editUser.role === "employee" ? "selected" : "" %>>Employee</option>
+        <option value="manager" <%= editUser && editUser.role === "manager" ? "selected" : "" %>>Manager</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Department</label>
+      <select name="department">
+        <option value="">-- None --</option>
+        <% departments.forEach(function(dep){ %>
+          <option value="<%= dep._id %>"
+            <%= editUser && editUser.department && String(editUser.department) === String(dep._id) ? "selected" : "" %>>
+            <%= dep.name %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Manager</label>
+      <select name="manager">
+        <option value="">-- None --</option>
+        <% managers.forEach(function(m){ %>
+          <option value="<%= m._id %>"
+            <%= editUser && editUser.manager && String(editUser.manager) === String(m._id) ? "selected" : "" %>>
+            <%= m.name %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Designation</label>
+      <input type="text" name="designation" value="<%= editUser ? editUser.designation : '' %>" />
+    </div>
+
+    <div class="form-group">
+      <label>Phone</label>
+      <input type="text" name="phone" value="<%= editUser ? editUser.phone : '' %>" />
+    </div>
+
+    <button type="submit" class="btn">Save</button>
+    <a href="/admin/employees" class="btn btn-red">Cancel</a>
+  </form>
+</div>
+
+<script src="/js/validation.js"></script>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,48 @@
+<!-- ============================================================
+     partials/nav.ejs
+     The navigation bar. The links change depending on the role.
+     "user" comes from the session (set in server.js).
+     ============================================================ -->
+<div class="navbar">
+  <a class="brand" href="/">Leave Management</a>
+
+  <div class="links">
+    <% if (user) { %>
+
+      <% if (user.role === "employee") { %>
+        <a href="/employee/dashboard">Dashboard</a>
+        <a href="/employee/apply">Apply Leave</a>
+        <a href="/employee/history">History</a>
+        <a href="/employee/balance">Balance</a>
+        <a href="/employee/calendar">Calendar</a>
+        <a href="/employee/expenses">Expenses</a>
+        <a href="/employee/profile">Profile</a>
+      <% } %>
+
+      <% if (user.role === "manager") { %>
+        <a href="/manager/dashboard">Dashboard</a>
+        <a href="/manager/team">Team</a>
+        <a href="/manager/calendar">Team Calendar</a>
+        <a href="/manager/absences">Absences</a>
+        <a href="/reports">Reports</a>
+      <% } %>
+
+      <% if (user.role === "admin") { %>
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/employees">Employees</a>
+        <a href="/admin/departments">Departments</a>
+        <a href="/admin/holidays">Holidays</a>
+        <a href="/admin/leave-types">Leave Types</a>
+        <a href="/admin/policies">Policies</a>
+        <a href="/admin/analytics">Analytics</a>
+        <a href="/reports">Reports</a>
+      <% } %>
+
+      <span style="margin-left:15px;">Hi, <%= user.name %></span>
+      <a href="/logout">Logout</a>
+
+    <% } else { %>
+      <a href="/login">Login</a>
+    <% } %>
+  </div>
+</div>

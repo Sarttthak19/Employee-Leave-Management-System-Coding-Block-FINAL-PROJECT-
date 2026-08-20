@@ -1,0 +1,47 @@
+<%- include("../partials/header") %>
+
+<h1>Leave History</h1>
+
+<div class="card">
+  <% if (leaves.length === 0) { %>
+    <p>You have not applied for any leaves yet.</p>
+  <% } else { %>
+    <table>
+      <tr>
+        <th>Type</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Days</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Manager Comment</th>
+        <th>Action</th>
+      </tr>
+      <% leaves.forEach(function(leave){ %>
+        <tr>
+          <td><%= leave.leaveType ? leave.leaveType.name : "-" %></td>
+          <td><%= leave.fromDate.toDateString() %></td>
+          <td><%= leave.toDate.toDateString() %></td>
+          <td><%= leave.days %></td>
+          <td><%= leave.reason %></td>
+          <td class="status-<%= leave.status %>"><%= leave.status %></td>
+          <td><%= leave.managerComment %></td>
+          <td>
+            <!-- Employee can cancel only if still pending -->
+            <% if (leave.status === "pending") { %>
+              <form action="/employee/cancel/<%= leave._id %>" method="POST" style="display:inline;">
+                <button type="submit" class="btn btn-red btn-small">Cancel</button>
+              </form>
+            <% } %>
+            <!-- Approved leaves can be downloaded as .ics -->
+            <% if (leave.status === "approved") { %>
+              <a href="/employee/ics/<%= leave._id %>" class="btn btn-small">.ics</a>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } %>
+</div>
+
+<%- include("../partials/footer") %>

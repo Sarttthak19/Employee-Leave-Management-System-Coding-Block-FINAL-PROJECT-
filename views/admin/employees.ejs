@@ -1,0 +1,36 @@
+<%- include("../partials/header") %>
+
+<h1>Manage Employees</h1>
+
+<a href="/admin/employees/add" class="btn">Add Employee</a>
+
+<div class="card" style="margin-top:15px;">
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Department</th>
+      <th>Manager</th>
+      <th>Edit</th>
+      <th>Delete</th>
+    </tr>
+    <% users.forEach(function(u){ %>
+      <tr>
+        <td><%= u.name %></td>
+        <td><%= u.email %></td>
+        <td><%= u.role %></td>
+        <td><%= u.department ? u.department.name : "-" %></td>
+        <td><%= u.manager ? u.manager.name : "-" %></td>
+        <td><a href="/admin/employees/edit/<%= u._id %>" class="btn btn-small">Edit</a></td>
+        <td>
+          <form action="/admin/employees/delete/<%= u._id %>" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-red btn-small">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</div>
+
+<%- include("../partials/footer") %>

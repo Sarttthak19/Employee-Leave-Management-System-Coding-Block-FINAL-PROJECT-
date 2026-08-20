@@ -1,0 +1,50 @@
+<%- include("../partials/header") %>
+
+<%
+  var monthNames = ["January","February","March","April","May","June",
+                    "July","August","September","October","November","December"];
+%>
+
+<h1>Monthly Leave Report</h1>
+
+<div class="card">
+  <form action="/reports/monthly" method="GET">
+    <label>Month:
+      <select name="month">
+        <% for (var m = 0; m < 12; m++) { %>
+          <option value="<%= m %>" <%= m === month ? "selected" : "" %>><%= monthNames[m] %></option>
+        <% } %>
+      </select>
+    </label>
+    <label>Year:
+      <select name="year">
+        <% for (var y = year - 1; y <= year + 1; y++) { %>
+          <option value="<%= y %>" <%= y === year ? "selected" : "" %>><%= y %></option>
+        <% } %>
+      </select>
+    </label>
+    <button type="submit" class="btn btn-small">Show</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2><%= monthNames[month] %> <%= year %> - Approved Leaves</h2>
+  <% if (leaves.length === 0) { %>
+    <p>No approved leaves in this month.</p>
+  <% } else { %>
+    <table>
+      <tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th></tr>
+      <% leaves.forEach(function(leave){ %>
+        <tr>
+          <td><%= leave.employee ? leave.employee.name : "-" %></td>
+          <td><%= leave.leaveType ? leave.leaveType.name : "-" %></td>
+          <td><%= leave.fromDate.toDateString() %></td>
+          <td><%= leave.toDate.toDateString() %></td>
+          <td><%= leave.days %></td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } %>
+</div>
+
+<%- include("../partials/footer") %>

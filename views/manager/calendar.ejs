@@ -1,0 +1,80 @@
+<%- include("../partials/header") %>
+
+<h1>Team Calendar</h1>
+
+<%
+  var monthNames = ["January","February","March","April","May","June",
+                    "July","August","September","October","November","December"];
+  var firstDay = new Date(year, month, 1);
+  var startWeekday = firstDay.getDay();
+  var daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  // For a day, return the names of team members on leave that day
+  function namesOnLeave(day) {
+    var current = new Date(year, month, day);
+    current.setHours(12,0,0,0);
+    var names = [];
+    for (var i = 0; i < leaves.length; i++) {
+      var from = new Date(leaves[i].fromDate);
+      var to = new Date(leaves[i].toDate);
+      if (current >= from && current <= to) {
+        var n = leaves[i].employee ? leaves[i].employee.name : "?";
+        names.push(n);
+      }
+    }
+    return names;
+  }
+%>
+
+<div class="card">
+  <label>Month:
+    <select id="monthSelect" onchange="changeMonth('/manager/calendar')">
+      <% for (var m = 0; m < 12; m++) { %>
+        <option value="<%= m %>" <%= m === month ? "selected" : "" %>><%= monthNames[m] %></option>
+      <% } %>
+    </select>
+  </label>
+  <label style="display:inline-block; margin-left:10px;">Year:
+    <select id="yearSelect" onchange="changeMonth('/manager/calendar')">
+      <% for (var y = year - 1; y <= year + 1; y++) { %>
+        <option value="<%= y %>" <%= y === year ? "selected" : "" %>><%= y %></option>
+      <% } %>
+    </select>
+  </label>
+</div>
+
+<h2><%= monthNames[month] %> <%= year %></h2>
+
+<table class="calendar">
+  <tr>
+    <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+  </tr>
+  <tr>
+    <% for (var e = 0; e < startWeekday; e++) { %>
+      <td></td>
+    <% }
+      var weekday = startWeekday;
+      for (var day = 1; day <= daysInMonth; day++) {
+        var names = namesOnLeave(day);
+        var cls = names.length > 0 ? "leave-day" : "";
+    %>
+      <td class="<%= cls %>">
+        <strong><%= day %></strong>
+        <% names.forEach(function(name){ %>
+          <div style="font-size:11px;"><%= name %></div>
+        <% }) %>
+      </td>
+    <%
+        weekday++;
+        if (weekday === 7 && day !== daysInMonth) {
+          weekday = 0;
+          %></tr><tr><%
+        }
+      }
+    %>
+  </tr>
+</table>
+
+<script src="/js/calendar.js"></script>
+
+<%- include("../partials/footer") %>

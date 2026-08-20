@@ -1,0 +1,20 @@
+<%- include("../partials/header") %>
+
+<h1>Billing (Stripe Demo)</h1>
+
+<div class="card">
+  <p><%= message %></p>
+
+  <!-- This button is only a demo. It does not really charge money. -->
+  <button class="btn" onclick="alert('This is only a demo checkout button. No real payment happens.')">
+    Pay with Stripe (Demo)
+  </button>
+
+  <p class="note">
+    In a real project you would install the "stripe" package, create a
+    checkout session on the server with your secret key, and redirect the
+    user to Stripe. That is not done here to keep the project simple.
+  </p>
+</div>
+
+<%- include("../partials/footer") %>

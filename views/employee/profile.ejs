@@ -1,0 +1,37 @@
+<%- include("../partials/header") %>
+
+<h1>My Profile</h1>
+
+<% if (message) { %>
+  <div class="success"><%= message %></div>
+<% } %>
+
+<div class="card">
+  <h2>Details</h2>
+  <p><strong>Name:</strong> <%= profile.name %></p>
+  <p><strong>Email:</strong> <%= profile.email %></p>
+  <p><strong>Designation:</strong> <%= profile.designation || "-" %></p>
+  <p><strong>Phone:</strong> <%= profile.phone || "-" %></p>
+  <p><strong>Department:</strong> <%= profile.department ? profile.department.name : "-" %></p>
+  <p><strong>Manager:</strong> <%= profile.manager ? profile.manager.name : "-" %></p>
+  <p><strong>Joining Date:</strong> <%= profile.joiningDate.toDateString() %></p>
+</div>
+
+<div class="card">
+  <h2>Change Password</h2>
+  <form action="/employee/change-password" method="POST" onsubmit="return checkForm(this)">
+    <div class="form-group">
+      <label>Old Password</label>
+      <input type="password" name="oldPassword" required />
+    </div>
+    <div class="form-group">
+      <label>New Password</label>
+      <input type="password" name="newPassword" required />
+    </div>
+    <button type="submit" class="btn">Update Password</button>
+  </form>
+</div>
+
+<script src="/js/validation.js"></script>
+
+<%- include("../partials/footer") %>

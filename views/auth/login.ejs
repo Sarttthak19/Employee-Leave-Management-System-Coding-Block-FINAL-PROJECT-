@@ -1,0 +1,35 @@
+<%- include("../partials/header") %>
+
+<!-- Login page -->
+<div class="login-box">
+  <h1>Login</h1>
+
+  <!-- Show an error message if there is one -->
+  <% if (error) { %>
+    <div class="error"><%= error %></div>
+  <% } %>
+
+  <!-- The login form. onsubmit runs our simple validation. -->
+  <form action="/login" method="POST" onsubmit="return checkForm(this)">
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email" required />
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" name="password" required />
+    </div>
+
+    <button type="submit" class="btn" style="width:100%;">Login</button>
+  </form>
+
+  <p class="note" style="text-align:center;">
+    New employee? <a href="/register">Register here</a>
+  </p>
+</div>
+
+<!-- Load the validation script -->
+<script src="/js/validation.js"></script>
+
+<%- include("../partials/footer") %>

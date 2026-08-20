@@ -1,0 +1,23 @@
+<%- include("../partials/header") %>
+
+<h1>My Team</h1>
+
+<div class="card">
+  <% if (teamMembers.length === 0) { %>
+    <p>No team members assigned to you.</p>
+  <% } else { %>
+    <table>
+      <tr><th>Name</th><th>Email</th><th>Designation</th><th>Department</th></tr>
+      <% teamMembers.forEach(function(member){ %>
+        <tr>
+          <td><%= member.name %></td>
+          <td><%= member.email %></td>
+          <td><%= member.designation || "-" %></td>
+          <td><%= member.department ? member.department.name : "-" %></td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } %>
+</div>
+
+<%- include("../partials/footer") %>

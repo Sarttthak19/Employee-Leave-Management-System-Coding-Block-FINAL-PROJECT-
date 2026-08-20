@@ -1,0 +1,11 @@
+# Node modules folder (installed with npm install)
+node_modules/
+
+# Environment file with secrets
+.env
+
+# Log files
+*.log
+
+# Generated files (created by the app while running)
+generated/

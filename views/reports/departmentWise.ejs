@@ -1,0 +1,18 @@
+<%- include("../partials/header") %>
+
+<h1>Department Wise Report</h1>
+
+<div class="card">
+  <table>
+    <tr><th>Department</th><th>Employees</th><th>Total Leave Days</th></tr>
+    <% rows.forEach(function(row){ %>
+      <tr>
+        <td><%= row.department %></td>
+        <td><%= row.employees %></td>
+        <td><%= row.totalDays %></td>
+      </tr>
+    <% }) %>
+  </table>
+</div>
+
+<%- include("../partials/footer") %>

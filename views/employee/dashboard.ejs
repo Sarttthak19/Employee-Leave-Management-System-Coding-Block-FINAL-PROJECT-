@@ -1,0 +1,61 @@
+<%- include("../partials/header") %>
+
+<h1>Employee Dashboard</h1>
+
+<!-- Dashboard cards showing counts -->
+<div class="card-row">
+  <div class="dash-card">
+    <div class="number"><%= pendingCount %></div>
+    <div class="label">Pending Requests</div>
+  </div>
+  <div class="dash-card">
+    <div class="number"><%= approvedCount %></div>
+    <div class="label">Approved Leaves</div>
+  </div>
+  <div class="dash-card">
+    <div class="number"><%= rejectedCount %></div>
+    <div class="label">Rejected Leaves</div>
+  </div>
+</div>
+
+<!-- Leave balance summary -->
+<div class="card">
+  <h2>Your Leave Balance</h2>
+  <table>
+    <tr>
+      <th>Leave Type</th>
+      <th>Total</th>
+      <th>Used</th>
+      <th>Remaining</th>
+    </tr>
+    <% balances.forEach(function(balance){ %>
+      <tr>
+        <td><%= balance.leaveType ? balance.leaveType.name : "-" %></td>
+        <td><%= balance.total %></td>
+        <td><%= balance.used %></td>
+        <td><%= balance.remaining %></td>
+      </tr>
+    <% }) %>
+  </table>
+  <a href="/employee/apply" class="btn">Apply for Leave</a>
+</div>
+
+<!-- Upcoming holidays -->
+<div class="card">
+  <h2>Upcoming Holidays</h2>
+  <% if (holidays.length === 0) { %>
+    <p>No upcoming holidays.</p>
+  <% } else { %>
+    <table>
+      <tr><th>Name</th><th>Date</th></tr>
+      <% holidays.forEach(function(holiday){ %>
+        <tr>
+          <td><%= holiday.name %></td>
+          <td><%= holiday.date.toDateString() %></td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } %>
+</div>
+
+<%- include("../partials/footer") %>

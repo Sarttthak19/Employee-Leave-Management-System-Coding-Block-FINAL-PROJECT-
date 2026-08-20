@@ -1,0 +1,36 @@
+<%- include("../partials/header") %>
+
+<h1>Expense Claims (All Employees)</h1>
+
+<div class="card">
+  <% if (expenses.length === 0) { %>
+    <p>No expense claims.</p>
+  <% } else { %>
+    <table>
+      <tr><th>Employee</th><th>Title</th><th>Category</th><th>Amount</th><th>Status</th><th>Approve</th><th>Reject</th></tr>
+      <% expenses.forEach(function(expense){ %>
+        <tr>
+          <td><%= expense.employee ? expense.employee.name : "-" %></td>
+          <td><%= expense.title %></td>
+          <td><%= expense.category %></td>
+          <td><%= expense.amount %></td>
+          <td class="status-<%= expense.status %>"><%= expense.status %></td>
+          <td>
+            <form action="/admin/expenses/status/<%= expense._id %>" method="POST" style="display:inline;">
+              <input type="hidden" name="status" value="approved" />
+              <button type="submit" class="btn btn-green btn-small">Approve</button>
+            </form>
+          </td>
+          <td>
+            <form action="/admin/expenses/status/<%= expense._id %>" method="POST" style="display:inline;">
+              <input type="hidden" name="status" value="rejected" />
+              <button type="submit" class="btn btn-red btn-small">Reject</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } %>
+</div>
+
+<%- include("../partials/footer") %>

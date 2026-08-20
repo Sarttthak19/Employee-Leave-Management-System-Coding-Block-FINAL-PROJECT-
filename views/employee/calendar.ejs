@@ -1,0 +1,106 @@
+<%- include("../partials/header") %>
+
+<h1>My Leave Calendar</h1>
+
+<%
+  // Month names for the dropdown and title
+  var monthNames = ["January","February","March","April","May","June",
+                    "July","August","September","October","November","December"];
+
+  // Build the first day and number of days in this month
+  var firstDay = new Date(year, month, 1);
+  var startWeekday = firstDay.getDay();            // 0 = Sunday
+  var daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  // Helper: is this date inside any approved leave?
+  function isLeaveDay(day) {
+    var current = new Date(year, month, day);
+    for (var i = 0; i < leaves.length; i++) {
+      var from = new Date(leaves[i].fromDate);
+      var to = new Date(leaves[i].toDate);
+      // Compare only the date part
+      current.setHours(12,0,0,0);
+      if (current >= from && current <= to) { return true; }
+    }
+    return false;
+  }
+
+  // Helper: is this date a holiday?
+  function isHoliday(day) {
+    for (var i = 0; i < holidays.length; i++) {
+      var h = new Date(holidays[i].date);
+      if (h.getFullYear() === year && h.getMonth() === month && h.getDate() === day) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  var todayObj = new Date();
+%>
+
+<!-- Month / Year picker -->
+<div class="card">
+  <label>Month:
+    <select id="monthSelect" onchange="changeMonth('/employee/calendar')">
+      <% for (var m = 0; m < 12; m++) { %>
+        <option value="<%= m %>" <%= m === month ? "selected" : "" %>><%= monthNames[m] %></option>
+      <% } %>
+    </select>
+  </label>
+  <label style="display:inline-block; margin-left:10px;">Year:
+    <select id="yearSelect" onchange="changeMonth('/employee/calendar')">
+      <% for (var y = year - 1; y <= year + 1; y++) { %>
+        <option value="<%= y %>" <%= y === year ? "selected" : "" %>><%= y %></option>
+      <% } %>
+    </select>
+  </label>
+</div>
+
+<h2><%= monthNames[month] %> <%= year %></h2>
+
+<!-- Legend -->
+<p class="note">
+  <span style="background:#bbdefb;padding:2px 6px;">Leave</span>
+  <span style="background:#ffe0b2;padding:2px 6px;">Holiday</span>
+</p>
+
+<!-- The calendar is a simple HTML table -->
+<table class="calendar">
+  <tr>
+    <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+  </tr>
+  <tr>
+    <%
+      // Print empty cells before the first day
+      for (var e = 0; e < startWeekday; e++) { %>
+        <td></td>
+    <% }
+
+      // Print each day of the month
+      var weekday = startWeekday;
+      for (var day = 1; day <= daysInMonth; day++) {
+        // Decide the css class for this cell
+        var cls = "";
+        if (isLeaveDay(day)) { cls = "leave-day"; }
+        else if (isHoliday(day)) { cls = "holiday-day"; }
+        if (todayObj.getFullYear() === year && todayObj.getMonth() === month && todayObj.getDate() === day) {
+          cls = cls + " today";
+        }
+    %>
+      <td class="<%= cls %>"><%= day %></td>
+    <%
+        weekday++;
+        // Start a new row at the end of the week
+        if (weekday === 7 && day !== daysInMonth) {
+          weekday = 0;
+          %></tr><tr><%
+        }
+      }
+    %>
+  </tr>
+</table>
+
+<script src="/js/calendar.js"></script>
+
+<%- include("../partials/footer") %>

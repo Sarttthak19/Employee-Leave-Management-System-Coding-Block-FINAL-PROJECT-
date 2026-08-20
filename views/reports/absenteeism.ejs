@@ -1,0 +1,19 @@
+<%- include("../partials/header") %>
+
+<h1>Absenteeism Report</h1>
+
+<p class="note">Employees ordered by most approved leave days.</p>
+
+<div class="card">
+  <table>
+    <tr><th>Employee</th><th>Total Leave Days</th></tr>
+    <% rows.forEach(function(row){ %>
+      <tr>
+        <td><%= row.name %></td>
+        <td><%= row.totalDays %></td>
+      </tr>
+    <% }) %>
+  </table>
+</div>
+
+<%- include("../partials/footer") %>

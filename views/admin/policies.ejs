@@ -1,0 +1,53 @@
+<%- include("../partials/header") %>
+
+<h1>Manage Policies</h1>
+
+<div class="card">
+  <h2>Add Policy</h2>
+  <p class="note">
+    Use key "maxConsecutiveDays" to limit how many days can be taken in a row.
+  </p>
+  <form action="/admin/policies/add" method="POST" onsubmit="return checkForm(this)">
+    <div class="form-group">
+      <label>Policy Name</label>
+      <input type="text" name="name" required />
+    </div>
+    <div class="form-group">
+      <label>Key</label>
+      <input type="text" name="key" placeholder="maxConsecutiveDays" />
+    </div>
+    <div class="form-group">
+      <label>Value</label>
+      <input type="number" name="value" />
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <input type="text" name="description" />
+    </div>
+    <button type="submit" class="btn">Add</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Policies</h2>
+  <table>
+    <tr><th>Name</th><th>Key</th><th>Value</th><th>Description</th><th>Delete</th></tr>
+    <% policies.forEach(function(policy){ %>
+      <tr>
+        <td><%= policy.name %></td>
+        <td><%= policy.key %></td>
+        <td><%= policy.value %></td>
+        <td><%= policy.description %></td>
+        <td>
+          <form action="/admin/policies/delete/<%= policy._id %>" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-red btn-small">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</div>
+
+<script src="/js/validation.js"></script>
+
+<%- include("../partials/footer") %>

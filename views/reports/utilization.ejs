@@ -1,0 +1,17 @@
+<%- include("../partials/header") %>
+
+<h1>Leave Utilization Report</h1>
+
+<div class="card">
+  <table>
+    <tr><th>Leave Type</th><th>Total Approved Days</th></tr>
+    <% rows.forEach(function(row){ %>
+      <tr>
+        <td><%= row.leaveType %></td>
+        <td><%= row.totalDays %></td>
+      </tr>
+    <% }) %>
+  </table>
+</div>
+
+<%- include("../partials/footer") %>

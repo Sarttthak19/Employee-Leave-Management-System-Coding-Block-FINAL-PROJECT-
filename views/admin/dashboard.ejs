@@ -1,0 +1,56 @@
+<%- include("../partials/header") %>
+
+<h1>HR Admin Dashboard</h1>
+
+<div class="card-row">
+  <div class="dash-card">
+    <div class="number"><%= employeeCount %></div>
+    <div class="label">Employees</div>
+  </div>
+  <div class="dash-card">
+    <div class="number"><%= managerCount %></div>
+    <div class="label">Managers</div>
+  </div>
+  <div class="dash-card">
+    <div class="number"><%= departmentCount %></div>
+    <div class="label">Departments</div>
+  </div>
+  <div class="dash-card">
+    <div class="number"><%= pendingLeaves %></div>
+    <div class="label">Pending Leaves</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Quick Actions</h2>
+  <a href="/admin/employees/add" class="btn">Add Employee</a>
+  <a href="/admin/departments" class="btn">Departments</a>
+  <a href="/admin/holidays" class="btn">Holidays</a>
+  <a href="/admin/leave-types" class="btn">Leave Types</a>
+  <a href="/admin/policies" class="btn">Policies</a>
+  <a href="/admin/analytics" class="btn">Analytics</a>
+  <a href="/admin/expenses" class="btn">Expenses</a>
+  <a href="/admin/billing" class="btn">Billing</a>
+</div>
+
+<div class="card">
+  <h2>Tools (Advanced Features)</h2>
+
+  <!-- Reset balances (does carry forward) -->
+  <form action="/admin/reset-balances" method="POST" style="display:inline;">
+    <button type="submit" class="btn">Reset Balances (Carry Forward)</button>
+  </form>
+
+  <!-- Payroll sync: downloads a JSON file -->
+  <a href="/admin/payroll-sync" class="btn">Payroll Sync (download JSON)</a>
+
+  <!-- Attendance sync: reads a fake JSON file -->
+  <a href="/admin/attendance-sync" class="btn">Attendance Sync</a>
+
+  <p class="note">
+    "Reset Balances" gives everyone fresh leaves for the year and carries
+    forward unused leaves where allowed.
+  </p>
+</div>
+
+<%- include("../partials/footer") %>

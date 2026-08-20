@@ -1,0 +1,256 @@
+/* ============================================================
+   style.css
+   Simple styling for the Leave Management System.
+   White background, blue buttons, gray cards. Nothing fancy.
+   ============================================================ */
+
+/* Basic page reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #333333;
+  line-height: 1.5;
+}
+
+/* ----- Top navigation bar ----- */
+.navbar {
+  background-color: #1565c0; /* blue */
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar .brand {
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+.navbar .links a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 14px;
+}
+
+.navbar .links a:hover {
+  text-decoration: underline;
+}
+
+/* ----- Page container ----- */
+.container {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+/* ----- Page title ----- */
+h1 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 15px 0 10px 0;
+}
+
+/* ----- Cards (gray boxes) ----- */
+.card {
+  background-color: #f2f2f2; /* gray */
+  border: 1px solid #dddddd;
+  border-radius: 5px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+/* Dashboard cards shown in a row */
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.dash-card {
+  background-color: #f2f2f2;
+  border: 1px solid #dddddd;
+  border-radius: 5px;
+  padding: 20px;
+  flex: 1;
+  min-width: 150px;
+  text-align: center;
+}
+
+.dash-card .number {
+  font-size: 30px;
+  font-weight: bold;
+  color: #1565c0;
+}
+
+.dash-card .label {
+  font-size: 14px;
+  color: #555555;
+}
+
+/* ----- Buttons ----- */
+.btn {
+  background-color: #1565c0; /* blue */
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-block;
+}
+
+.btn:hover {
+  background-color: #0d47a1;
+}
+
+.btn-red {
+  background-color: #c62828; /* red for delete/reject */
+}
+
+.btn-red:hover {
+  background-color: #8e0000;
+}
+
+.btn-green {
+  background-color: #2e7d32; /* green for approve */
+}
+
+.btn-green:hover {
+  background-color: #1b5e20;
+}
+
+.btn-small {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+/* ----- Tables ----- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+  background-color: white;
+}
+
+table th,
+table td {
+  border: 1px solid #dddddd;
+  padding: 8px;
+  text-align: left;
+  font-size: 14px;
+}
+
+table th {
+  background-color: #eeeeee;
+}
+
+/* ----- Forms ----- */
+.form-group {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+textarea {
+  height: 70px;
+}
+
+/* ----- Small helpers ----- */
+.error {
+  color: #c62828;
+  background-color: #ffebee;
+  padding: 8px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.success {
+  color: #2e7d32;
+  background-color: #e8f5e9;
+  padding: 8px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+/* Status colors */
+.status-pending { color: #ef6c00; font-weight: bold; }
+.status-approved { color: #2e7d32; font-weight: bold; }
+.status-rejected { color: #c62828; font-weight: bold; }
+.status-cancelled { color: #757575; font-weight: bold; }
+
+/* ----- Login box ----- */
+.login-box {
+  max-width: 350px;
+  margin: 80px auto;
+  padding: 25px;
+  border: 1px solid #dddddd;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+}
+
+.login-box h1 {
+  text-align: center;
+}
+
+/* ----- Calendar table ----- */
+.calendar td {
+  height: 70px;
+  vertical-align: top;
+  width: 14%;
+}
+
+.calendar .leave-day {
+  background-color: #bbdefb; /* light blue = leave */
+}
+
+.calendar .holiday-day {
+  background-color: #ffe0b2; /* light orange = holiday */
+}
+
+.calendar .today {
+  border: 2px solid #1565c0;
+}
+
+/* Small note text */
+.note {
+  font-size: 12px;
+  color: #777777;
+  margin-top: 10px;
+}

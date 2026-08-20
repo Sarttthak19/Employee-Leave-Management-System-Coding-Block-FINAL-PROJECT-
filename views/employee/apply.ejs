@@ -1,0 +1,43 @@
+<%- include("../partials/header") %>
+
+<h1>Apply for Leave</h1>
+
+<% if (error) { %>
+  <div class="error"><%= error %></div>
+<% } %>
+
+<div class="card">
+  <!-- checkLeaveDates also checks the dates are valid -->
+  <form action="/employee/apply" method="POST" onsubmit="return checkLeaveDates(this)">
+    <div class="form-group">
+      <label>Leave Type</label>
+      <select name="leaveType" required>
+        <option value="">-- Select --</option>
+        <% leaveTypes.forEach(function(type){ %>
+          <option value="<%= type._id %>"><%= type.name %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>From Date</label>
+      <input type="date" name="fromDate" required />
+    </div>
+
+    <div class="form-group">
+      <label>To Date</label>
+      <input type="date" name="toDate" required />
+    </div>
+
+    <div class="form-group">
+      <label>Reason</label>
+      <textarea name="reason"></textarea>
+    </div>
+
+    <button type="submit" class="btn">Submit Request</button>
+  </form>
+</div>
+
+<script src="/js/validation.js"></script>
+
+<%- include("../partials/footer") %>
